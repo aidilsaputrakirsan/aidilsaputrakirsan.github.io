@@ -2,6 +2,15 @@
   "source": "https://openalex.org/A5056587617",
   "items": [
     {
+      "title": "Rancang Bangun Sistem Informasi Profil Fakultas Sains dan Teknologi Informasi Berbasis Website Menggunakan Metode Prototyping",
+      "venue": "Smart Comp Jurnalnya Orang Pintar Komputer, Vol. 15 No. 4",
+      "year": "2026",
+      "type": "journal",
+      "url": "https://doi.org/10.30591/smartcomp.v15i4.10413",
+      "doi": "10.30591/smartcomp.v15i4.10413",
+      "openalex": "https://openalex.org/W7236186208"
+    },
+    {
       "title": "Performance Optimization of Single Page Applications Using Hybrid Lazy Loading and Code Splitting Based on System Complexity Level",
       "venue": "Technology and Innovation Conference (TIC)",
       "year": "2026",
@@ -30,7 +39,7 @@
     },
     {
       "title": "Rancang Bangun Sistem Informasi PTSP Layanan Ijin Mendirikan Bangunan IMB Mushola dan Layanan Hibah/Bantuan Mushola Berbasis Website Menggunakan Metode ICONIX Process",
-      "venue": "Indonesian Research Journal On Education",
+      "venue": "Indonesian Research Journal On Education, Vol. 5 No. 1",
       "year": "2025",
       "type": "journal",
       "url": "https://irje.org/irje/article/view/2120",
@@ -65,6 +74,15 @@
       "openalex": "https://openalex.org/W4396857901"
     },
     {
+      "title": "EksPy: a new Python framework for developing graphical user interface based PyQt5",
+      "venue": "International Journal of Power Electronics and Drive Systems, Vol. 14 No. 1",
+      "year": "2024",
+      "type": "journal",
+      "url": "https://doi.org/10.11591/ijece.v14i1.pp520-531",
+      "doi": "10.11591/ijece.v14i1.pp520-531",
+      "openalex": "https://openalex.org/W4388679736"
+    },
+    {
       "title": "Solusi IoT Terbaru untuk Kontrol AC Hemat Energi dan Cerdas",
       "venue": "Smart Comp Jurnalnya Orang Pintar Komputer, Vol. 13 No. 1",
       "year": "2024",
@@ -75,7 +93,7 @@
     },
     {
       "title": "E-Readiness of North Penajam Paser Regency Regional Apparatus as Supporting City of Indonesian New Capital City",
-      "venue": "International Conference on Informatics and Computing (ICIC), Vol. 7",
+      "venue": "International Conference on Informatics and Computing (ICIC)",
       "year": "2023",
       "type": "conference",
       "url": "https://doi.org/10.1109/icic60109.2023.10382090",
@@ -90,15 +108,6 @@
       "url": "https://doi.org/10.24198/dharmakarya.v12i3.40845",
       "doi": "10.24198/dharmakarya.v12i3.40845",
       "openalex": "https://openalex.org/W4390917022"
-    },
-    {
-      "title": "EksPy: a new Python framework for developing graphical user interface based PyQt5",
-      "venue": "International Journal of Power Electronics and Drive Systems, Vol. 14 No. 1",
-      "year": "2023",
-      "type": "journal",
-      "url": "https://doi.org/10.11591/ijece.v14i1.pp520-531",
-      "doi": "10.11591/ijece.v14i1.pp520-531",
-      "openalex": "https://openalex.org/W4388679736"
     },
     {
       "title": "Development Of Hr Operational Dashboard Website At Pt. Telkom Regional Vi",
@@ -156,7 +165,7 @@
     },
     {
       "title": "Analysis of Factors on Continuance Intention in Mobile Payment DANA Using Structural Equation Modeling",
-      "venue": "International Seminar on Research of Information Technology and Intelligent Systems (ISRITI), Vol. 26",
+      "venue": "International Seminar on Research of Information Technology and Intelligent Systems (ISRITI)",
       "year": "2021",
       "type": "conference",
       "url": "https://doi.org/10.1109/isriti54043.2021.9702790",
@@ -174,7 +183,7 @@
     },
     {
       "title": "Implementasi Aplikasi Sistem Informasi Akademik Berbasis Android Untuk Pelaporan Siswa Di Sekolah Al-Azhar 58 Balikpapan",
-      "venue": "Seminar Nasional Pengabdian Kepada Masyarakat (SEPAKAT)",
+      "venue": "Seminar Nasional Pengabdian Kepada Masyarakat (SEPAKAT), Vol. 2",
       "year": "2021",
       "type": "community",
       "url": "https://journal.itk.ac.id/index.php/sepakat/article/view/522",
