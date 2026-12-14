@@ -7,27 +7,13 @@ import GooeyNav from '../reactbits/GooeyNav';
 import useWarmColor from '../ui/useWarmColor';
 import { useLang } from '../../i18n/LangContext';
 
-// Defaults = the profile page (/aidil/). The hub passes its own links/brand/cta.
-const defaultLinks = [
-  [{ en: 'About', id: 'Tentang' }, '#about'],
-  [{ en: 'Skills', id: 'Keahlian' }, '#skills'],
-  [{ en: 'Research', id: 'Riset' }, '#research'],
-  [{ en: 'Journey', id: 'Perjalanan' }, '#experience'],
-  [{ en: 'Work', id: 'Karya' }, '#projects'],
-  [{ en: 'Learn', id: 'Belajar' }, '#instagram'],
-  [{ en: 'Contact', id: 'Kontak' }, '#contact'],
-];
-
-const defaultBrand = (
-  <span>
-    Aidil<span className="text-warmPeach">.</span>
-  </span>
-);
-
-const defaultCta = { label: { en: 'Download CV', id: 'Unduh CV' }, onClick: () => window.dispatchEvent(new CustomEvent('open-cv')) };
+// Every page passes its own links/brand/cta (hub: HubApp.jsx; archived profile: App.jsx).
+const defaultLinks = [];
+const defaultBrand = 'Myst Tech';
+const defaultCta = null;
 
 const defaultLabels = {
-  coffee: { en: 'Buy me a coffee', id: 'Traktir kopi' },
+  coffee: { en: 'Support Myst Tech', id: 'Dukung Myst Tech' },
   light: { en: 'Light mode', id: 'Mode terang' },
   dark: { en: 'Dark mode', id: 'Mode gelap' },
   menu: 'Menu',
@@ -169,14 +155,14 @@ function NavbarSoft({ links = defaultLinks, brand = defaultBrand, cta = defaultC
                   style={{ '--gn-ink': 'rgb(var(--warm-ink))', '--gn-muted': 'rgb(var(--warm-muted))' }}
                 />
               )}
-              {cta.href ? (
+              {cta?.href ? (
                 <a
                   href={cta.href}
                   className="ml-2 inline-block rounded-full bg-warmInk px-5 py-2 font-body text-sm font-semibold text-warmBg transition-transform hover:-translate-y-0.5"
                 >
                   {t(cta.label)}
                 </a>
-              ) : (
+              ) : cta && (
                 <button
                   onClick={cta.onClick}
                   className="ml-2 rounded-full bg-warmInk px-5 py-2 font-body text-sm font-semibold text-warmBg transition-transform hover:-translate-y-0.5"
@@ -300,11 +286,11 @@ function NavbarSoft({ links = defaultLinks, brand = defaultBrand, cta = defaultC
                 variants={{ closed: { opacity: 0, y: 12 }, open: { opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.1 } } }}
                 className="mt-auto flex flex-col gap-3 pt-10"
               >
-                {cta.href ? (
-                  <a href={cta.href} className="inline-flex items-center justify-center gap-2 rounded-full bg-warmInk px-6 py-3.5 font-body font-semibold text-warmBg">
+                {cta?.href ? (
+                  <a href={cta.href} onClick={() => setOpen(false)} className="inline-flex items-center justify-center gap-2 rounded-full bg-warmInk px-6 py-3.5 font-body font-semibold text-warmBg">
                     {t(cta.label)} <FiArrowUpRight />
                   </a>
-                ) : (
+                ) : cta && (
                   <button
                     onClick={() => {
                       setOpen(false);

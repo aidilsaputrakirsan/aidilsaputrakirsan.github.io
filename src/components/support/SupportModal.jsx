@@ -3,10 +3,12 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiX, FiHeart } from 'react-icons/fi';
+import { useLang } from '../../i18n/LangContext';
 
 // Listens for a global `open-support` event (dispatched by any "Buy me a
 // coffee" trigger) and shows a QRIS scan card in an overlay.
 function SupportModal() {
+  const { t } = useLang();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -63,22 +65,26 @@ function SupportModal() {
               <FiHeart />
             </span>
 
-            <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-warmInk">Buy me a coffee</h3>
+            <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-warmInk">
+              {t({ en: 'Support Myst Tech', id: 'Dukung Myst Tech' })}
+            </h3>
             <p className="mt-2 font-body text-sm leading-relaxed text-warmMuted">
-              If something here helped you out, a coffee is always appreciated. Scan the QRIS
-              code below with any e-wallet or mobile banking app — GoPay, OVO, DANA, ShopeePay, all supported.
+              {t({
+                en: 'Find our free apps useful? Support keeps them running. Scan the QRIS code with any e-wallet or mobile banking app — GoPay, OVO, DANA, ShopeePay, all supported.',
+                id: 'Aplikasi gratis kami bermanfaat? Dukungan Anda membuatnya tetap berjalan. Pindai QRIS dengan e-wallet atau mobile banking apa pun — GoPay, OVO, DANA, ShopeePay, semua bisa.',
+              })}
             </p>
 
             <div className="mt-6 overflow-hidden rounded-2xl border border-warmLine bg-white p-3">
               <img
                 src="/qris.jpeg"
-                alt="QRIS payment code for Aidil Saputra Kirsan"
+                alt="QRIS Myst Tech"
                 className="mx-auto w-full max-w-[260px] rounded-xl"
               />
             </div>
 
             <p className="mt-5 font-body text-xs font-semibold uppercase tracking-wider text-warmMuted">
-              Thank you for the support ✦
+              {t({ en: 'Thank you for the support ✦', id: 'Terima kasih atas dukungannya ✦' })}
             </p>
           </motion.div>
         </motion.div>

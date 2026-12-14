@@ -3,9 +3,12 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // https://vitejs.dev/config/
-// Two pages, served natively by GitHub Pages (no SPA redirect hacks):
-//   /        -> index.html        -> Myst Tech hub (all apps, Myst-Core)
-//   /aidil/  -> aidil/index.html  -> founder profile, research & CV
+// One page is built: / -> index.html -> Myst Tech company hub.
+// The founder profile (aidil/index.html -> src/main-profile.jsx -> src/App.jsx) is
+// kept in the repo as an archive but is NOT built/deployed — myst-tech.com is a
+// company site only. To build it again, add back to `input`:
+//   aidil: resolve(__dirname, 'aidil/index.html'),
+// and move archive/profile-public/* back into public/.
 export default defineConfig({
   plugins: [react()],
   base: '/', // domain utama (myst-tech.com)
@@ -21,7 +24,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        aidil: resolve(__dirname, 'aidil/index.html'),
       },
     },
   },

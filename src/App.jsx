@@ -26,6 +26,37 @@ import CvModal from './components/cv/CvModal';
 import SupportModal from './components/support/SupportModal';
 import MystSparks from './components/ui/MystSparks';
 import { LangProvider } from './i18n/LangContext';
+import { FiGithub, FiLinkedin, FiInstagram } from 'react-icons/fi';
+import { instagram } from './data/social';
+
+// ARCHIVE — this founder profile is no longer built or deployed (see vite.config.js).
+// Navbar/Footer defaults are now company-neutral, so the profile passes its own.
+const profileLinks = [
+  [{ en: 'About', id: 'Tentang' }, '#about'],
+  [{ en: 'Skills', id: 'Keahlian' }, '#skills'],
+  [{ en: 'Research', id: 'Riset' }, '#research'],
+  [{ en: 'Journey', id: 'Perjalanan' }, '#experience'],
+  [{ en: 'Work', id: 'Karya' }, '#projects'],
+  [{ en: 'Learn', id: 'Belajar' }, '#instagram'],
+  [{ en: 'Contact', id: 'Kontak' }, '#contact'],
+];
+const profileBrand = (
+  <span>
+    Aidil<span className="text-warmPeach">.</span>
+  </span>
+);
+const profileCta = { label: { en: 'Download CV', id: 'Unduh CV' }, onClick: () => window.dispatchEvent(new CustomEvent('open-cv')) };
+const profileLabels = {
+  coffee: { en: 'Buy me a coffee', id: 'Traktir kopi' },
+  light: { en: 'Light mode', id: 'Mode terang' },
+  dark: { en: 'Dark mode', id: 'Mode gelap' },
+  menu: 'Menu',
+};
+const profileSocials = [
+  { href: instagram.url, label: `@${instagram.handle}`, Icon: FiInstagram },
+  { href: 'https://github.com/aidilsaputrakirsan', label: 'GitHub', Icon: FiGithub },
+  { href: 'https://id.linkedin.com/in/aidil-saputra-kirsan-0808911bb', label: 'LinkedIn', Icon: FiLinkedin },
+];
 
 // Toggle: true = new Soft/Warm site, false = original dark site
 const USE_SOFT = true;
@@ -45,7 +76,7 @@ function App() {
       <LangProvider>
         <MystSparks>
         <div className="bg-warmBg font-body text-warmInk">
-          <NavbarSoft back={{ label: 'Myst Tech', href: '/' }} />
+          <NavbarSoft links={profileLinks} brand={profileBrand} cta={profileCta} labels={profileLabels} back={{ label: 'Myst Tech', href: '/' }} />
           <main>
             <HeroSoft />
             <AboutSoft />
@@ -56,7 +87,13 @@ function App() {
             <InstagramSoft />
             <ContactSoft />
           </main>
-          <FooterSoft />
+          <FooterSoft
+            brand={profileBrand}
+            tagline={{ en: 'Founder of Myst Tech & Lecturer · Balikpapan, Indonesia', id: 'Founder Myst Tech & Dosen · Balikpapan, Indonesia' }}
+            copyright={{ en: 'Aidil Saputra Kirsan. All rights reserved.', id: 'Aidil Saputra Kirsan. Hak cipta dilindungi.' }}
+            coffeeLabel={profileLabels.coffee}
+            socials={profileSocials}
+          />
           <CvModal />
           <SupportModal />
         </div>

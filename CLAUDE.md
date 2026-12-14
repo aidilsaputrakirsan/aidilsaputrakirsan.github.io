@@ -3,23 +3,37 @@
 Guidance for any AI/new chat working on this repo. Read this first.
 
 ## What this is
-**myst-tech.com** — the "one gate" hub for every Myst Tech app (GuruPintar,
-SkripsiPintar, AsdosPintar, Sistem Manajemen RT, …) plus the founder profile of
-**Aidil Saputra Kirsan** (Founder of Myst Tech, AI product engineer & Information
-System Lecturer, Balikpapan). React + Vite + Tailwind + Framer Motion + three.js.
-Deployed to GitHub Pages (`npm run deploy`).
+**myst-tech.com** — the company website of **PT Myst Tech Core** (brand "Myst Tech"):
+its business lines (from the KBLI codes in its NIB) and the launcher for every Myst
+Tech app (GuruPintar, SkripsiPintar, AsdosPintar, Sistem Manajemen RT, …).
+React + Vite + Tailwind + Framer Motion + three.js. Deployed to GitHub Pages
+(`.github/workflows/deploy.yml` on push to `main`, or `npm run deploy`).
 
-## Two pages (Vite multi-page, no router)
+### Company-only rule (IMPORTANT)
+The live site must **not** reveal who runs the company: no founder/director name,
+photo, bio, personal WhatsApp, personal Instagram/GitHub/LinkedIn, CV, or link to a
+personal profile — not in the UI, `<meta>`/JSON-LD, static pages in `public/`, or the
+JS bundle (check with `grep -ri aidil dist/` after `npm run build`; only the GoatCounter
+subdomain remains). Contact = the company email `admin@myst-tech.com` only. The QRIS
+(`public/qris.jpeg`) is registered to Myst Tech, so "Support Myst Tech" may stay.
+
+## One built page (+ an archived profile)
 | URL | HTML | Entry | Root component |
 |---|---|---|---|
-| `/` | [index.html](index.html) | [src/main.jsx](src/main.jsx) | [src/HubApp.jsx](src/HubApp.jsx) — Myst Tech hub |
-| `/aidil/` | [aidil/index.html](aidil/index.html) | [src/main-profile.jsx](src/main-profile.jsx) | [src/App.jsx](src/App.jsx) — founder profile + CV |
+| `/` | [index.html](index.html) | [src/main.jsx](src/main.jsx) | [src/HubApp.jsx](src/HubApp.jsx) — company hub |
+| ~~`/aidil/`~~ (archived, not built) | [aidil/index.html](aidil/index.html) | [src/main-profile.jsx](src/main-profile.jsx) | [src/App.jsx](src/App.jsx) — founder profile + CV |
 
-Both are listed in `build.rollupOptions.input` in [vite.config.js](vite.config.js);
-GitHub Pages serves `/aidil/index.html` natively. Hub sections live in
-[src/components/hub/](src/components/hub/) (Hero with 3D orbit → Aplikasi launcher →
-Myst-Core → Founder → Kontak). `NavbarSoft`/`FooterSoft` are shared and take props
-(`links`, `brand`, `cta`, `back`, `labels`).
+Only `main` is in `build.rollupOptions.input` in [vite.config.js](vite.config.js). The
+founder profile code (App.jsx, `*Soft` sections, CV, FounderHub, InstagramSoft,
+research/PDDikti/SINTA data) stays in the repo as a reference for a future personal
+site; its images/CV live in `archive/profile-public/` (not served). Don't re-enable it
+on myst-tech.com.
+
+Hub sections live in [src/components/hub/](src/components/hub/): Hero with 3D orbit →
+**Layanan** (`ServicesHub`, `#layanan`) → Aplikasi launcher (`#produk`) → Myst-Core
+(`#core`) → Kontak (`#kontak`, email + legal box with NIB/KBLI). `NavbarSoft`/`FooterSoft`
+are shared; their defaults are company-neutral and each page passes `links`, `brand`,
+`cta`, `labels`, `socials` (the archived profile passes its personal values from App.jsx).
 
 ## Two languages: English (default) + Bahasa Indonesia
 - [src/i18n/LangContext.jsx](src/i18n/LangContext.jsx): `LangProvider` (wraps both pages),
@@ -63,7 +77,8 @@ All real content lives in [src/data/](src/data/). Change data → UI + CV update
 | Education | [src/data/education.js](src/data/education.js) |
 | Achievements/certs | [src/data/achievements.js](src/data/achievements.js) |
 | Time-based values (years, current projects) | [src/data/site.js](src/data/site.js) |
-| Legal entity (PT Myst Tech Core: NIB, SK AHU, address, email `admin@myst-tech.com`) | [src/data/company.js](src/data/company.js) — shown in footer + hub Kontak; mirror changes in the JSON-LD in [index.html](index.html) |
+| Legal entity (PT Myst Tech Core: NIB, SK AHU, address, email `admin@myst-tech.com`) + **KBLI list** + `mailtoQuote()` | [src/data/company.js](src/data/company.js) — shown in footer + hub Kontak; mirror changes in the JSON-LD in [index.html](index.html) |
+| **Business lines / services** (each mapped to KBLI codes) + the "school goes digital" example | [src/data/services.js](src/data/services.js) — hub `#layanan`. Only list services whose KBLI is in the NIB; wholesale KBLI (46xxx) = *pengadaan* (B2B supply), not retail or printing/training services |
 
 ## Auto-updating values — single source of truth
 [src/data/site.js](src/data/site.js) drives everything time-based. **Never hardcode "5+ years"
@@ -118,7 +133,7 @@ Put posters in `public/images/projects/` (compress, <~500KB). Not released yet �
   (`npm run publications`) pulls every work of OpenAlex author `A5056587617` (linked to
   ORCID) into `src/data/publications.openalex.json` (generated, don't hand-edit).
   [.github/workflows/sync-publications.yml](.github/workflows/sync-publications.yml) runs it
-  on the 1st of each month (+ manual "Run workflow"), commits changes and triggers deploy
+  by hand only ("Run workflow"; the monthly schedule is off while the profile is archived), commits changes and triggers deploy
   (deploy.yml has `workflow_dispatch` for this — GITHUB_TOKEN pushes don't fire `push`).
 - In [src/data/research.js](src/data/research.js): `publicationFixes` (by DOI: fix venue/title,
   add `indexing`), `manualPublications` (papers OpenAlex lacks), `hiddenPublications`

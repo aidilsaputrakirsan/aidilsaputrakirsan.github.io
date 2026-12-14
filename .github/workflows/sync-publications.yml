@@ -3,9 +3,11 @@ name: Sync academic data (OpenAlex + SINTA + PDDikti)
 # Monthly: refresh publications (OpenAlex), research grants / community
 # service (SINTA) and teaching history (PDDikti); if anything changed, commit and redeploy. Each source may
 # fail on its own (e.g. SINTA blocking) without losing the other's update. Also runnable by hand (Actions → Run workflow).
+# The monthly schedule is OFF: this data only feeds the archived founder profile,
+# which is no longer deployed. Still runnable by hand; to resume, add back:
+#   schedule:
+#     - cron: '0 1 1 * *' # 1st of every month, 08:00 WIB
 on:
-  schedule:
-    - cron: '0 1 1 * *' # 1st of every month, 08:00 WIB
   workflow_dispatch:
 
 permissions:

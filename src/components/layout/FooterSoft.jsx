@@ -1,20 +1,18 @@
-import { FiGithub, FiLinkedin, FiInstagram, FiArrowUp, FiCoffee } from 'react-icons/fi';
+/* eslint-disable no-unused-vars */
+import { FiArrowUp, FiCoffee } from 'react-icons/fi';
 import VisitorCounter from '../ui/VisitorCounter';
 import { useLang } from '../../i18n/LangContext';
-import { instagram } from '../../data/social';
 import { company, registrationLine } from '../../data/company';
 
-const defaultBrand = (
-  <span>
-    Aidil<span className="text-warmPeach">.</span>
-  </span>
-);
-
+// Defaults are company-neutral (the hub). Page-specific values — e.g. the archived
+// founder profile's brand and personal socials — are passed in by that page.
+// socials: [{ href, label, Icon }] — icon links next to the coffee button.
 function FooterSoft({
-  brand = defaultBrand,
-  tagline = { en: 'Founder of Myst Tech & Lecturer · Balikpapan, Indonesia', id: 'Founder Myst Tech & Dosen · Balikpapan, Indonesia' },
-  copyright = { en: 'Aidil Saputra Kirsan. All rights reserved.', id: 'Aidil Saputra Kirsan. Hak cipta dilindungi.' },
-  coffeeLabel = { en: 'Buy me a coffee', id: 'Traktir kopi' },
+  brand = company.brand,
+  tagline = '',
+  copyright = company.legalName,
+  coffeeLabel = { en: 'Support Myst Tech', id: 'Dukung Myst Tech' },
+  socials = [],
   children = null,
 }) {
   const { t } = useLang();
@@ -26,7 +24,7 @@ function FooterSoft({
             <a href="#hero" className="inline-flex items-center gap-2 font-display text-xl font-extrabold tracking-tight">
               {brand}
             </a>
-            <p className="mt-1 font-body text-sm text-warmMuted">{t(tagline)}</p>
+            {tagline && <p className="mt-1 font-body text-sm text-warmMuted">{t(tagline)}</p>}
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -39,9 +37,9 @@ function FooterSoft({
             >
               <FiCoffee />
             </button>
-            <a href={instagram.url} target="_blank" rel="noreferrer" aria-label="Instagram" title={`@${instagram.handle}`} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-warmLine hover:border-warmPeach hover:text-warmPeach"><FiInstagram /></a>
-            <a href="https://github.com/aidilsaputrakirsan" target="_blank" rel="noreferrer" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-warmLine hover:border-warmPeach hover:text-warmPeach"><FiGithub /></a>
-            <a href="https://id.linkedin.com/in/aidil-saputra-kirsan-0808911bb" target="_blank" rel="noreferrer" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-warmLine hover:border-warmPeach hover:text-warmPeach"><FiLinkedin /></a>
+            {socials.map(({ href, label, Icon }) => (
+              <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-warmLine hover:border-warmPeach hover:text-warmPeach"><Icon /></a>
+            ))}
             <a href="#hero" className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-warmInk text-warmBg hover:-translate-y-0.5 transition-transform"><FiArrowUp /></a>
           </div>
         </div>

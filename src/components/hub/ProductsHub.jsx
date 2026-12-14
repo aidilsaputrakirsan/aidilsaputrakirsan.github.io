@@ -14,6 +14,10 @@ const usedAudiences = audiences.filter((a) => a.id === 'all' || productsData.som
 // Invitation card ("Got a problem worth solving?") — reuses the screenshot frame.
 const INVITE = { title: 'Myst Lab', url: '', screenshot: '/images/landing/request.jpg', color: '#C43D2B' };
 
+// Posters print a personal WhatsApp number — hidden on the company site.
+// The `poster` field in products.js stays (used by the CV); flip to true to show again.
+const SHOW_POSTERS = false;
+
 const hostOf = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 function StatusBadges({ p, live }) {
@@ -173,7 +177,7 @@ function ProductCard({ p, i }) {
                 {t({ en: 'Coming soon', id: 'Segera hadir' })}
               </span>
             )}
-            {p.poster && (
+            {SHOW_POSTERS && p.poster && (
               <a
                 href={p.poster}
                 target="_blank"

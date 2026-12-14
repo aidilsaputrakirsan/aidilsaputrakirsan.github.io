@@ -4,12 +4,10 @@
 import NavbarSoft from './components/layout/NavbarSoft';
 import FooterSoft from './components/layout/FooterSoft';
 import HeroHub from './components/hub/HeroHub';
+import ServicesHub from './components/hub/ServicesHub';
 import ProductsHub from './components/hub/ProductsHub';
 import CoreHub from './components/hub/CoreHub';
-import FounderHub from './components/hub/FounderHub';
 import ContactHub from './components/hub/ContactHub';
-import InstagramSoft from './components/sections/InstagramSoft';
-import CvModal from './components/cv/CvModal';
 import MystMark from './components/ui/MystMark';
 import SupportModal from './components/support/SupportModal';
 import MystSparks from './components/ui/MystSparks';
@@ -17,13 +15,21 @@ import { liveProducts } from './data/products';
 import { company } from './data/company';
 import { LangProvider, useLang } from './i18n/LangContext';
 
+// Company site only: no founder section, personal socials or profile link
+// (FounderHub / InstagramSoft / the /aidil/ page stay in the repo, unused).
 const links = [
+  [{ en: 'Services', id: 'Layanan' }, '#layanan'],
   [{ en: 'Apps', id: 'Aplikasi' }, '#produk'],
   ['Myst-Core', '#core'],
-  ['Founder', '#founder'],
-  [{ en: 'Learn', id: 'Belajar' }, '#instagram'],
   [{ en: 'Contact', id: 'Kontak' }, '#kontak'],
 ];
+
+const navLabels = {
+  coffee: { en: 'Support Myst Tech', id: 'Dukung Myst Tech' },
+  light: { en: 'Light mode', id: 'Mode terang' },
+  dark: { en: 'Dark mode', id: 'Mode gelap' },
+  menu: 'Menu',
+};
 
 const brand = (
   <>
@@ -32,30 +38,32 @@ const brand = (
   </>
 );
 
-const coffee = { en: 'Buy me a coffee', id: 'Traktir kopi' };
-
 function Hub() {
   const { t } = useLang();
   return (
     <MystSparks>
     <div className="bg-warmBg font-body text-warmInk">
-      <NavbarSoft links={links} brand={brand} cta={{ label: { en: "Aidil's profile", id: 'Profil Aidil' }, href: '/aidil/' }} />
+      <NavbarSoft
+        links={links}
+        brand={brand}
+        labels={navLabels}
+        cta={{ label: { en: 'Request a quote', id: 'Minta penawaran' }, href: '#kontak' }}
+      />
       <main>
         <HeroHub />
+        <ServicesHub />
         <ProductsHub />
         <CoreHub />
-        <FounderHub />
-        <InstagramSoft />
         <ContactHub />
       </main>
       <FooterSoft
         brand={brand}
         tagline={{
-          en: 'AI apps for education & communities · Balikpapan, Indonesia',
-          id: 'Aplikasi AI untuk pendidikan & komunitas · Balikpapan, Indonesia',
+          en: 'Software, AI, hosting & IT procurement · Balikpapan, Indonesia',
+          id: 'Perangkat lunak, AI, hosting & pengadaan TI · Balikpapan, Indonesia',
         }}
         copyright={`${company.legalName}. ${t({ en: 'All rights reserved.', id: 'Hak cipta dilindungi.' })}`}
-        coffeeLabel={coffee}
+        coffeeLabel={navLabels.coffee}
       >
         <nav aria-label={t({ en: 'All apps', id: 'Semua aplikasi' })} className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 md:justify-start">
           {liveProducts().map((p) => (
@@ -66,12 +74,8 @@ function Hub() {
           <a href="https://myst-tech.com/myst-core/" target="_blank" rel="noreferrer" className="font-body text-sm font-medium text-warmMuted hover:text-warmInk">
             Myst-Core Docs
           </a>
-          <a href="/aidil/" className="font-body text-sm font-medium text-warmMuted hover:text-warmInk">
-            {t({ en: 'Founder profile', id: 'Profil Founder' })}
-          </a>
         </nav>
       </FooterSoft>
-      <CvModal />
       <SupportModal />
     </div>
     </MystSparks>

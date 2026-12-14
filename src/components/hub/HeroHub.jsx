@@ -1,27 +1,29 @@
 /* eslint-disable no-unused-vars */
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
-import { FiArrowDownRight, FiCpu, FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowDownRight, FiGrid, FiArrowUpRight } from 'react-icons/fi';
 import Marquee from '../ui/Marquee';
 import MystOrbit from '../three/MystOrbit';
 import { productIcon } from './productIcons';
-import { productsData, liveProducts, buildingProducts } from '../../data/products';
+import { productsData, liveProducts } from '../../data/products';
 import BlurText from '../reactbits/BlurText';
 import ShinyText from '../reactbits/ShinyText';
 import RotatingText from '../reactbits/RotatingText';
 import Magnet from '../reactbits/Magnet';
 import useWarmColor from '../ui/useWarmColor';
+import { company } from '../../data/company';
 import { useLang } from '../../i18n/LangContext';
 
-// Who the apps serve — the hero subtitle rotates through these.
+// Who the company serves — the hero subtitle rotates through these.
 const rotatingAudiences = [
-  { en: 'teachers', id: 'guru' },
-  { en: 'lecturers', id: 'dosen' },
-  { en: 'students', id: 'mahasiswa' },
-  { en: 'neighborhood officers', id: 'pengurus RT' },
+  { en: 'schools', id: 'sekolah' },
+  { en: 'campuses', id: 'kampus' },
+  { en: 'public offices', id: 'instansi' },
+  { en: 'businesses', id: 'perusahaan' },
+  { en: 'communities', id: 'komunitas' },
 ];
 
-// Hub hero: headline + quick launcher on the left, 3D Myst Orbit on the right.
+// Hub hero: company positioning + quick launcher on the left, 3D Myst Orbit on the right.
 function HeroHub() {
   const { t, lang } = useLang();
   const ref = useRef(null);
@@ -33,7 +35,6 @@ function HeroHub() {
   const yBlobB = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 80]);
 
   const live = liveProducts();
-  const building = buildingProducts();
 
   const container = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } };
   const item = {
@@ -88,8 +89,7 @@ function HeroHub() {
                 speed={3}
                 delay={2}
                 text={
-                  t({ en: `${live.length} live apps`, id: `${live.length} aplikasi live` }) +
-                  (building.length > 0 ? t({ en: ` · ${building.length} coming soon`, id: ` · ${building.length} segera hadir` }) : '')
+                  `${company.legalName} · ` + t({ en: `${live.length} live apps`, id: `${live.length} aplikasi live` })
                 }
               />
             </motion.span>
@@ -99,13 +99,13 @@ function HeroHub() {
               <BlurText
                 key={lang}
                 as="span"
-                text={t({ en: 'One gate to all', id: 'Satu pintu ke semua aplikasi' })}
+                text={t({ en: 'Your technology partner,', id: 'Mitra teknologi Anda,' })}
                 delay={110}
                 stepDuration={0.4}
                 className="inline-flex"
               />{' '}
               <span className="relative inline-block">
-                <span className="relative z-10">{t({ en: 'Myst Tech apps.', id: 'Myst Tech.' })}</span>
+                <span className="relative z-10">{t({ en: 'end to end.', id: 'dari hulu ke hilir.' })}</span>
                 <motion.span
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
@@ -117,7 +117,10 @@ function HeroHub() {
             </h1>
 
             <motion.p variants={item} className="mt-6 max-w-xl font-body text-lg leading-relaxed text-warmMuted md:text-xl">
-              {t({ en: 'AI assistants for', id: 'Asisten AI untuk' })}{' '}
+              {t({
+                en: 'IT procurement, hosting, apps and AI for',
+                id: 'Pengadaan TI, hosting, aplikasi, dan AI untuk',
+              })}{' '}
               {/* React Bits RotatingText: cycles through who the apps serve */}
               <RotatingText
                 key={lang}
@@ -128,38 +131,37 @@ function HeroHub() {
                 mainClassName="inline-flex overflow-hidden rounded-lg bg-warmPeachSoft px-2 align-bottom font-semibold text-warmPeach"
               />{' '}
               {t({
-                en: '— built in Balikpapan, powered by one shared AI layer:',
-                id: '— dibangun di Balikpapan, ditenagai satu lapisan AI yang sama:',
+                en: '— one company from Balikpapan, with its own apps powered by',
+                id: '— satu perusahaan dari Balikpapan, dengan aplikasi sendiri yang ditenagai',
               })}{' '}
-              <span className="font-semibold text-warmInk">Myst-Core</span>.{' '}
-              {t({ en: 'AI drafts, you decide.', id: 'AI menyiapkan draf, keputusan tetap di tangan Anda.' })}
+              <span className="font-semibold text-warmInk">Myst-Core</span>.
             </motion.p>
 
             <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-4">
               {/* React Bits Magnet: the main CTA leans toward the cursor */}
               <Magnet padding={60} magnetStrength={4}>
                 <motion.a
-                  href="#produk"
+                  href="#layanan"
                   whileTap={{ scale: 0.97 }}
                   className="group inline-flex items-center gap-2 rounded-full bg-warmInk px-7 py-3.5 font-body font-semibold text-warmBg shadow-soft hover:shadow-soft-lg"
                 >
-                  {t({ en: 'Explore the apps', id: 'Jelajahi aplikasi' })}
+                  {t({ en: 'Our services', id: 'Lihat layanan' })}
                   <FiArrowDownRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                 </motion.a>
               </Magnet>
               <motion.a
-                href="#core"
+                href="#produk"
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.97 }}
                 className="inline-flex items-center gap-2 rounded-full border border-warmLine bg-warmCard px-7 py-3.5 font-body font-semibold text-warmInk hover:border-warmPeach hover:text-warmPeach"
               >
-                <FiCpu /> {t({ en: 'How our AI works', id: 'Cara kerja AI kami' })}
+                <FiGrid /> {t({ en: 'Our apps', id: 'Aplikasi kami' })}
               </motion.a>
             </motion.div>
 
             {/* Quick launcher — returning users jump straight in */}
             <motion.div variants={item} className="mt-10">
-              <p className="font-body text-xs font-semibold uppercase tracking-widest text-warmMuted">{t({ en: 'Jump straight in', id: 'Langsung buka' })}</p>
+              <p className="font-body text-xs font-semibold uppercase tracking-widest text-warmMuted">{t({ en: 'Open our apps', id: 'Langsung buka aplikasi' })}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {live.map((p) => {
                   const Icon = productIcon(p.icon);

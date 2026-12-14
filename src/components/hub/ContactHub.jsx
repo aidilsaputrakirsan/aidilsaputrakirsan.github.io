@@ -1,16 +1,21 @@
 /* eslint-disable no-unused-vars */
 import { motion } from 'framer-motion';
-import { FiMail, FiMessageCircle, FiInstagram } from 'react-icons/fi';
+import { FiMail, FiArrowUpRight, FiCheck, FiChevronDown } from 'react-icons/fi';
 import { useLang } from '../../i18n/LangContext';
-import { company, registrationLine } from '../../data/company';
+import { company, kbli, registrationLine, mailtoQuote } from '../../data/company';
 
-// Phone number is the one already printed on every product poster.
-const WHATSAPP = 'https://wa.me/6285398952880';
+// Company contact = the official email only (no personal WhatsApp/Instagram on the
+// company site). Includes the legal box (NIB + KBLI) that procurement teams look for.
+const checklist = [
+  { en: 'Organisation name & contact person', id: 'Nama instansi/perusahaan & narahubung' },
+  { en: 'What you need (items, quantity, specs)', id: 'Kebutuhan (barang/layanan, jumlah, spesifikasi)' },
+  { en: 'Deadline & delivery location', id: 'Tenggat & lokasi pengiriman' },
+];
 
 function ContactHub() {
   const { t } = useLang();
   return (
-    <section id="kontak" className="bg-warmCard py-20 text-warmInk md:py-28">
+    <section id="kontak" className="bg-warmBg py-20 text-warmInk md:py-28">
       <div className="container mx-auto max-w-[1100px] px-6">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -22,48 +27,72 @@ function ContactHub() {
           <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-warmPeach opacity-40 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-10 h-64 w-64 rounded-full bg-warmSky opacity-30 blur-3xl" />
 
-          <div className="relative grid grid-cols-1 items-center gap-10 md:grid-cols-5">
+          <div className="relative grid grid-cols-1 gap-10 md:grid-cols-5">
             <div className="md:col-span-3">
               <span className="font-body text-sm font-semibold uppercase tracking-widest text-warmPeach">{t({ en: 'Contact', id: 'Kontak' })}</span>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-5xl">
-                {t({ en: 'Want to try it at your school, campus, or neighborhood?', id: 'Mau coba di sekolah, kampus, atau RT Anda?' })}
+                {t({ en: 'Need a quote or a demo?', id: 'Butuh penawaran atau demo?' })}
               </h2>
               <p className="mt-4 max-w-lg font-body text-lg leading-relaxed opacity-80">
                 {t({
-                  en: 'Free demo and onboarding help. Reach out directly — usually answered the same day.',
-                  id: 'Demo gratis dan pendampingan awal. Hubungi langsung — biasanya dibalas di hari yang sama.',
+                  en: 'Procurement, hosting, apps or consulting — send your needs to our official email. Quotes are issued in the company’s name.',
+                  id: 'Pengadaan, hosting, aplikasi, atau konsultansi — kirim kebutuhan Anda ke email resmi kami. Penawaran diterbitkan atas nama perusahaan.',
                 })}
               </p>
-              <div className="mt-6 inline-flex flex-col gap-0.5 rounded-2xl border border-warmBg/15 px-4 py-3 font-body text-sm">
-                <span className="font-semibold">{company.legalName}</span>
-                <span className="opacity-70">
-                  {[registrationLine(), company.address || company.city].filter(Boolean).join(' · ')}
-                </span>
-              </div>
+
+              <a
+                href={mailtoQuote(company.brand)}
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-warmPeach px-7 py-3.5 font-body font-semibold text-white shadow-soft transition-transform hover:-translate-y-0.5"
+              >
+                <FiMail /> {company.email} <FiArrowUpRight />
+              </a>
+
+              <p className="mt-8 font-body text-xs font-semibold uppercase tracking-widest opacity-60">
+                {t({ en: 'To speed things up, include', id: 'Agar cepat diproses, sertakan' })}
+              </p>
+              <ul className="mt-3 space-y-2">
+                {checklist.map((c) => (
+                  <li key={c.en} className="flex items-start gap-2 font-body text-sm opacity-85">
+                    <FiCheck className="mt-0.5 shrink-0 text-warmPeach" /> {t(c)}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="flex flex-col gap-3 md:col-span-2">
-              <a
-                href={WHATSAPP}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#22C55E] px-6 py-3.5 font-body font-semibold text-white shadow-soft transition-transform hover:-translate-y-0.5"
-              >
-                <FiMessageCircle /> WhatsApp 0853-9895-2880
-              </a>
-              <a
-                href={`mailto:${company.email}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-warmBg/25 px-6 py-3.5 font-body font-semibold transition-colors hover:bg-warmBg/10"
-              >
-                <FiMail /> {company.email}
-              </a>
-              <a
-                href="https://instagram.com/aidilsaputrakirsan"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-2 font-body text-sm font-semibold opacity-80 transition-opacity hover:opacity-100"
-              >
-                <FiInstagram /> @aidilsaputrakirsan
-              </a>
+
+            {/* Legal identity — what procurement checks first */}
+            <div className="self-start rounded-2xl border border-warmBg/15 p-5 font-body text-sm md:col-span-2">
+              <p className="text-xs font-semibold uppercase tracking-widest opacity-60">{t({ en: 'Legal entity', id: 'Badan usaha' })}</p>
+              <p className="mt-2 font-display text-lg font-bold">{company.legalName}</p>
+              <dl className="mt-3 space-y-1.5 opacity-85">
+                {registrationLine() && (
+                  <div className="flex gap-2">
+                    <dt className="w-16 shrink-0 opacity-60">{t({ en: 'Reg.', id: 'Registrasi' })}</dt>
+                    <dd>{registrationLine()}</dd>
+                  </div>
+                )}
+                <div className="flex gap-2">
+                  <dt className="w-16 shrink-0 opacity-60">{t({ en: 'Office', id: 'Domisili' })}</dt>
+                  <dd>{company.address || company.city}</dd>
+                </div>
+                <div className="flex gap-2">
+                  <dt className="w-16 shrink-0 opacity-60">Email</dt>
+                  <dd className="break-all">{company.email}</dd>
+                </div>
+              </dl>
+              <details className="group mt-4 border-t border-warmBg/15 pt-3">
+                <summary className="flex cursor-pointer list-none items-center justify-between font-semibold opacity-85 hover:opacity-100">
+                  {t({ en: `${kbli.length} business lines (KBLI)`, id: `${kbli.length} bidang usaha (KBLI)` })}
+                  <FiChevronDown className="transition-transform group-open:rotate-180" />
+                </summary>
+                <ul className="mt-3 space-y-1.5 text-xs leading-relaxed opacity-75">
+                  {kbli.map((k) => (
+                    <li key={k.code} className="flex gap-2">
+                      <span className="font-mono">{k.code}</span>
+                      <span>{k.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </div>
           </div>
         </motion.div>
