@@ -5,10 +5,11 @@
 // — deliberately not an icon-card grid.
 import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
-import { FiArrowUpRight, FiArrowDown } from 'react-icons/fi';
+import { FiArrowUpRight, FiArrowDown, FiPlay } from 'react-icons/fi';
 import { services, serviceStory } from '../../data/services';
 import { company, kbli, mailtoQuote } from '../../data/company';
 import { useLang } from '../../i18n/LangContext';
+import { playVideoAt, formatTime } from '../../data/video';
 
 const kbliName = (code) => kbli.find((k) => k.code === code)?.name ?? '';
 const numberOf = (id) => String(services.findIndex((s) => s.id === id) + 1).padStart(2, '0');
@@ -31,43 +32,65 @@ function ServiceRow({ s, n }) {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative grid grid-cols-[2.25rem_1fr] gap-x-4 gap-y-4 border-b border-warmLine py-7 pl-5 pr-6 last:border-b-0 md:grid-cols-[2.25rem_1.1fr_1fr_auto] md:items-center md:gap-x-8 md:pl-7 md:pr-8"
+      className="group relative grid grid-cols-[2.25rem_1fr] gap-x-4 gap-y-5 border-b border-warmLine py-7 pl-5 pr-6 last:border-b-0 md:grid-cols-[2.25rem_1fr_15rem] md:items-center md:gap-x-8 md:pl-7 md:pr-8 lg:grid-cols-[2.25rem_1fr_19rem]"
     >
       {/* Knot on the thread */}
-      <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-warmPeach bg-warmBg font-body text-xs font-bold tabular-nums text-warmPeach transition-colors group-hover:bg-warmPeach group-hover:text-warmBg">
+      <span className="relative z-10 flex h-9 w-9 items-center justify-center self-start rounded-full border-2 border-warmPeach bg-warmBg font-body text-xs font-bold tabular-nums text-warmPeach transition-colors group-hover:bg-warmPeach group-hover:text-warmBg md:mt-1">
         {String(n).padStart(2, '0')}
       </span>
 
       <div>
         <h3 className="font-display text-xl font-bold leading-snug md:text-2xl">{t(s.title)}</h3>
-        <p className="mt-1.5 font-body text-sm leading-relaxed text-warmMuted md:text-[15px]">{t(s.desc)}</p>
-        <p className="mt-2.5 font-mono text-[11px] tracking-wide text-warmMuted">
-          KBLI{' '}
-          {s.kbli.map((code, i) => (
-            <span key={code}>
-              {i > 0 && ' · '}
-              <abbr title={kbliName(code)} className="cursor-help no-underline decoration-dotted hover:text-warmInk hover:underline">
-                {code}
-              </abbr>
-            </span>
+        <p className="mt-1.5 max-w-xl font-body text-sm leading-relaxed text-warmMuted md:text-[15px]">{t(s.desc)}</p>
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {s.items.map((it) => (
+            <li key={it.en} className="rounded-full border border-warmLine bg-warmCard px-3 py-1 font-body text-[13px] font-medium text-warmInk">
+              {t(it)}
+            </li>
           ))}
-        </p>
+        </ul>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a
+            href={action.href}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-warmLine px-4 py-2 font-body text-sm font-semibold text-warmInk transition-colors hover:border-warmPeach hover:text-warmPeach"
+          >
+            {t(action.label)} <action.Icon />
+          </a>
+          <p className="font-mono text-[11px] tracking-wide text-warmMuted">
+            KBLI{' '}
+            {s.kbli.map((code, i) => (
+              <span key={code}>
+                {i > 0 && ' · '}
+                <abbr title={kbliName(code)} className="cursor-help no-underline decoration-dotted hover:text-warmInk hover:underline">
+                  {code}
+                </abbr>
+              </span>
+            ))}
+          </p>
+        </div>
       </div>
 
-      <ul className="col-start-2 flex flex-wrap gap-1.5 md:col-start-auto">
-        {s.items.map((it) => (
-          <li key={it.en} className="rounded-full border border-warmLine bg-warmCard px-3 py-1 font-body text-[13px] font-medium text-warmInk">
-            {t(it)}
-          </li>
-        ))}
-      </ul>
-
-      <a
-        href={action.href}
-        className="col-start-2 inline-flex items-center gap-1.5 self-start justify-self-start whitespace-nowrap rounded-full border border-warmLine px-4 py-2 font-body text-sm font-semibold text-warmInk transition-colors hover:border-warmPeach hover:text-warmPeach md:col-start-auto md:self-center"
-      >
-        {t(action.label)} <action.Icon />
-      </a>
+      {/* A still from the company video — click plays that part of the film */}
+      {s.image && (
+        <button
+          type="button"
+          onClick={() => playVideoAt(s.videoAt ?? 0)}
+          aria-label={t({ en: `Watch “${s.title.en}” in the company video`, id: `Tonton “${s.title.id}” di video perusahaan` })}
+          className="group/still relative col-start-2 overflow-hidden rounded-2xl border border-warmLine shadow-soft transition-shadow hover:shadow-soft-lg md:col-start-auto"
+        >
+          <img
+            src={s.image}
+            alt=""
+            loading="lazy"
+            width="800"
+            height="500"
+            className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover/still:scale-105"
+          />
+          <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 font-body text-[11px] font-semibold text-white backdrop-blur transition-colors group-hover/still:bg-warmPeach">
+            <FiPlay className="text-[10px]" /> {formatTime(s.videoAt ?? 0)}
+          </span>
+        </button>
+      )}
     </motion.li>
   );
 }

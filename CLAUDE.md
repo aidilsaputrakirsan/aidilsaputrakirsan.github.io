@@ -30,7 +30,7 @@ site; its images/CV live in `archive/profile-public/` (not served). Don't re-ena
 on myst-tech.com.
 
 Hub sections live in [src/components/hub/](src/components/hub/): Hero with 3D orbit →
-**Layanan** (`ServicesHub`, `#layanan`) → Aplikasi launcher (`#produk`) → Myst-Core
+**Video** (`VideoHub`, `#video`) → **Layanan** (`ServicesHub`, `#layanan`) → Aplikasi launcher (`#produk`) → Myst-Core
 (`#core`) → Kontak (`#kontak`, email + legal box with NIB/KBLI). `NavbarSoft`/`FooterSoft`
 are shared; their defaults are company-neutral and each page passes `links`, `brand`,
 `cta`, `labels`, `socials` (the archived profile passes its personal values from App.jsx).
@@ -78,7 +78,8 @@ All real content lives in [src/data/](src/data/). Change data → UI + CV update
 | Achievements/certs | [src/data/achievements.js](src/data/achievements.js) |
 | Time-based values (years, current projects) | [src/data/site.js](src/data/site.js) |
 | Legal entity (PT Myst Tech Core: NIB, SK AHU, address, email `admin@myst-tech.com`) + **KBLI list** + `mailtoQuote()` | [src/data/company.js](src/data/company.js) — shown in footer + hub Kontak; mirror changes in the JSON-LD in [index.html](index.html) |
-| **Business lines / services** (each mapped to KBLI codes) + the "school goes digital" example | [src/data/services.js](src/data/services.js) — hub `#layanan`. Only list services whose KBLI is in the NIB; wholesale KBLI (46xxx) = *pengadaan* (B2B supply), not retail or printing/training services |
+| **Business lines / services** (each mapped to KBLI codes) + the "school goes digital" example | [src/data/services.js](src/data/services.js) — hub `#layanan`. Only list services whose KBLI is in the NIB; wholesale KBLI (46xxx) = *pengadaan* (B2B supply), not retail or printing/training services. Each row shows a still from the company video (`image`, `public/images/services/`) that plays the film from `videoAt` |
+| **Company video** (sources, poster, chapters, `playVideoAt()`) | [src/data/video.js](src/data/video.js) — hub `#video` |
 
 ## Auto-updating values — single source of truth
 [src/data/site.js](src/data/site.js) drives everything time-based. **Never hardcode "5+ years"
@@ -254,6 +255,20 @@ the CV "Selected Projects" (top 8).
   (skill bars use static width + animated `scaleX` for this reason).
 - Always respect `useReducedMotion()` / `prefers-reduced-motion` (global rule in index.css).
 - Helpers: [Counter.jsx](src/components/ui/Counter.jsx) (count-up), [Marquee.jsx](src/components/ui/Marquee.jsx).
+
+## Company video (`#video`)
+- Source: a 75 s, 77 MB film (not in the repo). Committed versions, made with ffmpeg (commands in
+  [src/data/video.js](src/data/video.js)): `public/video/myst-tech-1080.webm` (VP9, ~13 MB, desktop
+  ≥1024px via `<source media>`) and `myst-tech-720.mp4` (H.264, ~8 MB, phones / old iOS). Poster =
+  `public/video/poster.jpg`. **`preload="none"`** — nothing but the poster loads until play is pressed;
+  never autoplay it.
+- The `<video>` is always mounted so `play()` runs inside the click (iOS allows sound only then).
+  Anywhere else: `playVideoAt(seconds)` (hero "Tonton profil" button, service stills) scrolls to
+  `#video` and plays from there. Chapters in `companyVideo.chapters` (seconds).
+- The dark panel (fixed warm black `#16100D`, both themes) opens with a scroll-linked
+  **circle wipe** (`clipPath: circle()`), echoing the film's transitions.
+- The hero orbit's **dust ring** (createOrbitScene.js, "Dust ring around Myst-Core") also comes
+  from the film: ~2000 seeded particles swirl in on load and settle into a tilted ring.
 
 ## Performance rules
 - Keep assets light. The original heavy assets (`public/frames/` 20MB scroll-canvas +

@@ -4,6 +4,7 @@
 import NavbarSoft from './components/layout/NavbarSoft';
 import FooterSoft from './components/layout/FooterSoft';
 import HeroHub from './components/hub/HeroHub';
+import VideoHub from './components/hub/VideoHub';
 import ServicesHub from './components/hub/ServicesHub';
 import ProductsHub from './components/hub/ProductsHub';
 import CoreHub from './components/hub/CoreHub';
@@ -51,6 +52,7 @@ function Hub() {
       />
       <main>
         <HeroHub />
+        <VideoHub />
         <ServicesHub />
         <ProductsHub />
         <CoreHub />

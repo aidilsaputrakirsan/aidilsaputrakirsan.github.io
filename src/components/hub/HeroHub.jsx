@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
-import { FiArrowDownRight, FiGrid, FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowDownRight, FiPlay, FiArrowUpRight } from 'react-icons/fi';
 import Marquee from '../ui/Marquee';
 import MystOrbit from '../three/MystOrbit';
 import { productIcon } from './productIcons';
@@ -12,6 +12,7 @@ import RotatingText from '../reactbits/RotatingText';
 import Magnet from '../reactbits/Magnet';
 import useWarmColor from '../ui/useWarmColor';
 import { company } from '../../data/company';
+import { companyVideo, formatTime, playVideoAt } from '../../data/video';
 import { useLang } from '../../i18n/LangContext';
 
 // Who the company serves — the hero subtitle rotates through these.
@@ -149,14 +150,20 @@ function HeroHub() {
                   <FiArrowDownRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                 </motion.a>
               </Magnet>
-              <motion.a
-                href="#produk"
+              {/* Company video: scrolls to #video and starts playing (inside the click) */}
+              <motion.button
+                type="button"
+                onClick={() => playVideoAt(0)}
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 rounded-full border border-warmLine bg-warmCard px-7 py-3.5 font-body font-semibold text-warmInk hover:border-warmPeach hover:text-warmPeach"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-warmLine bg-warmCard py-2 pl-2 pr-6 font-body font-semibold text-warmInk hover:border-warmPeach hover:text-warmPeach"
               >
-                <FiGrid /> {t({ en: 'Our apps', id: 'Aplikasi kami' })}
-              </motion.a>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-warmPeach text-white transition-transform group-hover:scale-110">
+                  <FiPlay className="ml-0.5" />
+                </span>
+                {t({ en: 'Watch our profile', id: 'Tonton profil' })}
+                <span className="font-normal tabular-nums text-warmMuted">{formatTime(companyVideo.duration)}</span>
+              </motion.button>
             </motion.div>
 
             {/* Quick launcher — returning users jump straight in */}

@@ -2,6 +2,7 @@
 // the lazy chunk small. Myst-Core sits in the middle; every product orbits it.
 // Live products are connected: a beam with request "packets" travelling to
 // the core and back. Products still in development show only their planet.
+// A dense dust ring (as in the company video) swirls in around the core on load.
 // (AI apps that run through Myst-Core sit on the inner ring, the rest outside.)
 //
 // Loaded on demand by MystOrbit.jsx. Labels are DOM elements owned by React;
@@ -256,6 +257,77 @@ export function createOrbitScene(container, { products, labels, coreLabel, reduc
   halo.rotation.x = Math.PI / 2.3;
   root.add(halo);
 
+  // --- Dust ring around Myst-Core (from the company video) ---
+  // Particles start scattered in the space around the scene and swirl into a
+  // tilted, Saturn-like ring, then drift with it. Seeded, so it's the same every
+  // visit; colours follow the theme (vermilion + ink, mixed per particle).
+  const RING_N = small ? 900 : 2000;
+  const ringHome = new Float32Array(RING_N * 3);
+  const ringFrom = new Float32Array(RING_N * 3);
+  const ringMixK = new Float32Array(RING_N);
+  const ringSpin = new Float32Array(RING_N);
+  const rnd = seededRandom('myst-dust-ring');
+  for (let i = 0; i < RING_N; i++) {
+    const a = rnd() * Math.PI * 2;
+    const spread = Math.pow(rnd(), 1.7); // denser near the inner edge
+    const r = 2.05 + spread * 0.65;
+    const y = (rnd() - 0.5) * (0.05 + spread * 0.16);
+    ringHome.set([Math.cos(a) * r, y, Math.sin(a) * r], i * 3);
+    // start far out, roughly in the same direction, at a random height
+    const far = 6 + rnd() * 6;
+    ringFrom.set([Math.cos(a) * far, (rnd() - 0.5) * 6, Math.sin(a) * far], i * 3);
+    ringMixK[i] = rnd(); // < 0.35 → vermilion, else ink tone
+    ringSpin[i] = 2 + rnd() * 1.5; // radians swept while settling
+  }
+  const ringGeo = track(new BufferGeometry());
+  ringGeo.setAttribute('position', new Float32BufferAttribute(reduceMotion ? ringHome : ringFrom, 3));
+  ringGeo.setAttribute('color', new Float32BufferAttribute(new Float32Array(RING_N * 3), 3));
+  // (Float32BufferAttribute copies its input — always write to the geometry's own arrays)
+  const ringPos = ringGeo.attributes.position.array;
+  const ringCol = ringGeo.attributes.color.array;
+  // soft round sparkle instead of square pixels
+  const dotCanvas = document.createElement('canvas');
+  dotCanvas.width = dotCanvas.height = 32;
+  const dctx = dotCanvas.getContext('2d');
+  const grad = dctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(0.35, 'rgba(255,255,255,0.85)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  dctx.fillStyle = grad;
+  dctx.fillRect(0, 0, 32, 32);
+  const dotTex = track(new CanvasTexture(dotCanvas));
+  const ringMat = track(
+    new PointsMaterial({
+      size: small ? 0.11 : 0.09,
+      map: dotTex,
+      vertexColors: true,
+      transparent: true,
+      opacity: 1,
+      depthWrite: false,
+    }),
+  );
+  const ringPoints = new Points(ringGeo, ringMat);
+  const ringGroup = new Group();
+  ringGroup.rotation.x = 0.22; // match the halo's tilt…
+  ringGroup.rotation.z = -0.2; // …with a slight diagonal, like the video
+  ringGroup.add(ringPoints);
+  root.add(ringGroup);
+  const paintRing = () => {
+    const pk = readVar('--warm-peach');
+    const ink = readVar('--warm-ink');
+    const bg = readVar('--warm-bg');
+    const tone = new Color();
+    for (let i = 0; i < RING_N; i++) {
+      const k = ringMixK[i];
+      if (k < 0.45) tone.copy(pk).lerp(bg, k * 0.3); // vermilion sparks
+      else tone.copy(ink).lerp(pk, 0.25).lerp(bg, 0.1 + (k - 0.45) * 0.55); // warm ink dust
+      ringCol.set([tone.r, tone.g, tone.b], i * 3);
+    }
+    ringGeo.attributes.color.needsUpdate = true;
+  };
+  paintRing();
+  let ringSettled = false;
+
   // --- Orbits: AI apps (via Myst-Core) on the inner ring, the rest outside ---
   const lineMat = track(new LineBasicMaterial({ color: readVar('--warm-muted'), transparent: true, opacity: 0.35 }));
   const inner = products.filter((p) => p.poweredByCore);
@@ -355,6 +427,7 @@ export function createOrbitScene(container, { products, labels, coreLabel, reduc
     shellMat.color.copy(readVar('--warm-ink'));
     lineMat.color.copy(readVar('--warm-muted'));
     dustMat.color.copy(readVar('--warm-muted'));
+    paintRing();
     const dark = document.documentElement.classList.contains('dark');
     hemi.intensity = dark ? 1.1 : 1.6;
     shellMat.opacity = dark ? 0.3 : 0.22;
@@ -463,6 +536,25 @@ export function createOrbitScene(container, { products, labels, coreLabel, reduc
     halo.rotation.z = time * 0.3;
     glow.intensity = 5 + (reduceMotion ? 0 : Math.sin(time * 2) * 1.2);
     dustPoints.rotation.y = -time * 0.02;
+    ringGroup.rotation.y = time * 0.12;
+    if (!ringSettled) {
+      // swirl in: each particle sweeps around the core while falling to its home
+      const e = reduceMotion ? 1 : 1 - Math.pow(1 - Math.min(Math.max((now - start - 150) / 2200, 0), 1), 4);
+      for (let i = 0; i < RING_N; i++) {
+        const j = i * 3;
+        const th = (1 - e) * ringSpin[i];
+        const c = Math.cos(th);
+        const sn = Math.sin(th);
+        const x = ringFrom[j] + (ringHome[j] - ringFrom[j]) * e;
+        const z = ringFrom[j + 2] + (ringHome[j + 2] - ringFrom[j + 2]) * e;
+        ringPos[j] = x * c - z * sn;
+        ringPos[j + 1] = ringFrom[j + 1] + (ringHome[j + 1] - ringFrom[j + 1]) * e;
+        ringPos[j + 2] = x * sn + z * c;
+      }
+      ringGeo.attributes.position.needsUpdate = true;
+      ringMat.opacity = Math.min(1, 0.15 + e);
+      if (e >= 1) ringSettled = true;
+    }
     core.getWorldPosition(corePos);
 
     rings.forEach((ring) => {

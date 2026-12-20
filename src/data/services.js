@@ -15,10 +15,15 @@
 //   items   contoh yang bisa diadakan/dikerjakan [{ en, id }, ...]
 //   href    opsional — tautan ke section lain (mis. '#produk'); tanpa href
 //           tombolnya jadi "Minta penawaran" (email berisi subjek layanan)
+//   image   ilustrasi = potongan frame dari video perusahaan
+//           (public/images/services/<id>.jpg, 800×500, ~30 KB)
+//   videoAt detik di video saat layanan ini dibahas — klik ilustrasi = putar dari situ
 
 export const services = [
   {
     id: 'pengadaan-ti',
+    image: '/images/services/pengadaan-ti.jpg',
+    videoAt: 40,
     kbli: ['46511', '46512', '46523'],
     title: { en: 'IT & telecom procurement', id: 'Pengadaan TI & telekomunikasi' },
     desc: {
@@ -34,6 +39,8 @@ export const services = [
   },
   {
     id: 'infrastruktur',
+    image: '/images/services/infrastruktur.jpg',
+    videoAt: 32,
     kbli: ['63102'],
     title: { en: 'Hosting & infrastructure', id: 'Hosting & infrastruktur' },
     desc: {
@@ -49,6 +56,8 @@ export const services = [
   },
   {
     id: 'aplikasi',
+    image: '/images/services/aplikasi.jpg',
+    videoAt: 4.7,
     kbli: ['58290', '62199'],
     title: { en: 'Apps & AI', id: 'Aplikasi & AI' },
     desc: {
@@ -64,6 +73,8 @@ export const services = [
   },
   {
     id: 'konsultansi',
+    image: '/images/services/konsultansi.jpg',
+    videoAt: 56,
     kbli: ['62209'],
     title: { en: 'IT consulting & facilities', id: 'Konsultansi & fasilitas TI' },
     desc: {
@@ -78,6 +89,8 @@ export const services = [
   },
   {
     id: 'kegiatan',
+    image: '/images/services/kegiatan.jpg',
+    videoAt: 49.3,
     kbli: ['46902'],
     title: { en: 'Event & publication supplies', id: 'Perlengkapan kegiatan & publikasi' },
     desc: {
